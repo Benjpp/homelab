@@ -5,6 +5,7 @@ namespace App\Providers;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\URL;
@@ -25,9 +26,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
 	    $this->configureDefaults();
-
+        Gate::before(function ($user, $ability) {
+            if($user->hasPermissionTo("admin")){
+                return true;
+            }
+        });
 	    if(app()->environment('production')){
-		URL::forceScheme('https');
+		    URL::forceScheme('https');
 	    }
     }
 
