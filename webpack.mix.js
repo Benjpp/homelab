@@ -30,5 +30,6 @@ mix.js('resources/js/config/modals/modal-permissions.js', 'public/js/modal-permi
 mix.js('resources/js/config/modals/modal-users.js', 'public/js/modal-users.min.js')
 mix.js('resources/js/cloud-storage/index.js', 'public/js/cloud-storage/index.min.js')
 mix.js('resources/js/cloud-storage/modals/modal-directory.js', 'public/js/cloud-storage/modal-directory.min.js')
+mix.js('resources/js/monitoring/activeUsers.js', 'public/js/monitoring/activeUsers.min.js')
 
 mix.version()

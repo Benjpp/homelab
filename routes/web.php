@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CloudStorage\CloudStorageController;
+use App\Http\Controllers\Monitoring\MonitoringController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\PermissionController;
 use App\Http\Controllers\User\RoleController;
@@ -17,6 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::controller(HomeController::class)->group(function () {
         Route::get('/config', 'configIndex');
         Route::get('/cloud-storage', 'cloudStorageIndex');
+        Route::get('/monitoring','monitoringIndex');
     });
 
     Route::middleware('can:user.index')->group(function () {
@@ -63,6 +65,12 @@ Route::middleware('auth')->group(function () {
             Route::get('/cloud-storage/getFile/{id}', 'getFile');
             Route::get('/cloud-storage/downloadFile/{id}', 'downloadFile');
             Route::delete('/cloud-storage/deleteFile', 'deleteFile');
+        });
+    });
+
+    Route::middleware('can:monitoring.index')->group(function () {
+        Route::controller(MonitoringController::class)->group(function () {
+            Route::get('/monitoring/activeUsers/getDatatable', 'getActiveUsrsDatatable');
         });
     });
 });

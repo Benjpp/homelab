@@ -32,6 +32,15 @@
                         </a>
                     </li>
                     @endcan
+
+                    @can('monitoring.index')
+                    <li class="nav-item list-unstyled">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" aria-current="page" href="/monitoring">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                            <span> Monitoring </span>
+                        </a>
+                    </li>
+                    @endcan
                 </ul>
             </nav>
         </div>

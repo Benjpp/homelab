@@ -16,4 +16,8 @@ class HomeController extends Controller
     {
         return view("cloud-storage.index");
     }
+
+    public function monitoringIndex(){
+        return view("monitoring.index");
+    }
 }
