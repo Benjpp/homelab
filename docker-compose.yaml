@@ -47,7 +47,7 @@ services:
       - homelab_net
   
   nextcloud:
-    image: "nextcloud:28"
+    image: "nextcloud:apache"
     container_name: "nextcloud_app"
     environment:
       - MYSQL_PASSWORD=${MY_SQL_PASSWORD} 
@@ -60,8 +60,7 @@ services:
     ports: 
       - "5000:80"
     volumes:
-      - nextcloud_app:/var/www/html
-      - nextcloud_data:/var/www/html/data
+      - /media/storage/nextcloud:/var/www/html
     networks:
       - homelab_net 
 
