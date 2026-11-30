@@ -1,5 +1,5 @@
 # 1. Imagen base oficial con PHP 8.4 y Apache
-FROM php:8.4-apache
+FROM php:8.5-apache
 
 # Variables para evitar preguntas interactivas en apt
 ENV DEBIAN_FRONTEND=noninteractive
