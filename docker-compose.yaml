@@ -60,7 +60,7 @@ services:
     ports: 
       - "5000:80"
     volumes:
-      - /media/storage/nextcloud:/var/www/html
+      - /mnt/storage/nextcloud:/var/www/html
     networks:
       - homelab_net 
 
